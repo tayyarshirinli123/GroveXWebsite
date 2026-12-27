@@ -1,10 +1,21 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { StaggerContainer, StaggerItem } from "@/components/shared/StaggerGrid";
+import { motion, useReducedMotion } from "framer-motion";
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
+};
 
 export default function Stats() {
   const t = useTranslations("home.stats");
+  const prefersReduced = useReducedMotion();
 
   const stats = [
     { value: t("yield"), label: t("yieldLabel") },
@@ -15,30 +26,27 @@ export default function Stats() {
   ];
 
   return (
-    <section className="bg-[var(--bg-dark)] py-16 sm:py-20 relative overflow-hidden">
-      {/* Subtle gradient overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)]/5 via-transparent to-[var(--green-accent)]/5" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <StaggerContainer
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10"
-          stagger={0.12}
-          delayChildren={0.2}
+    <section className="bg-[var(--bg-dark)] py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          variants={prefersReduced ? undefined : container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-12"
         >
           {stats.map((stat, i) => (
-            <StaggerItem key={i} compact>
-              <div className="text-center group">
-                <div className="text-2xl sm:text-3xl lg:text-[2rem] font-bold text-white tracking-tight transition-transform duration-500 group-hover:scale-105">
-                  {stat.value}
-                </div>
-                <div className="mt-2.5 text-sm text-gray-400 leading-snug">
-                  {stat.label}
-                </div>
-                <div className="mx-auto mt-3 h-px w-8 bg-gradient-to-r from-transparent via-[var(--brand-primary-light)]/40 to-transparent" />
+            <motion.div key={i} variants={prefersReduced ? undefined : item} className="text-center">
+              <div className="text-3xl sm:text-[2rem] font-bold text-white tracking-tight">
+                {stat.value}
               </div>
-            </StaggerItem>
+              <div className="mt-2 text-sm text-gray-400 leading-snug">
+                {stat.label}
+              </div>
+              <div className="mx-auto mt-4 h-px w-8 bg-[var(--brand-primary)]/40" />
+            </motion.div>
           ))}
-        </StaggerContainer>
+        </motion.div>
       </div>
     </section>
   );

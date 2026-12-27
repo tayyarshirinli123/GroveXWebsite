@@ -3,33 +3,39 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
-import AnimatedSection from "@/components/shared/AnimatedSection";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function PartnersTeaser() {
   const t = useTranslations("home.partnersTeaser");
   const cta = useTranslations("common.cta");
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-16 sm:py-20 border-t border-[var(--border-light)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="cinematic" duration={1.0} easing="dramatic">
-          <div className="text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-6">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+        >
+          <div>
+            <h2 className="text-xl font-bold text-[var(--text-primary)] mb-1">
               {t("title")}
             </h2>
-            <p className="text-lg text-[var(--text-secondary)] font-medium tracking-wide mb-4">
+            <p className="text-sm text-[var(--text-muted)]">
               {t("names")}
             </p>
-            <div className="mx-auto mb-8 h-px w-16 bg-gradient-to-r from-transparent via-[var(--brand-primary)]/25 to-transparent" />
-            <Link
-              href="/partners"
-              className="group inline-flex items-center gap-2 text-[var(--brand-primary)] font-semibold hover:gap-3 transition-all duration-400"
-            >
-              {cta("aboutPartners")}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
           </div>
-        </AnimatedSection>
+          <Link
+            href="/partners"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-primary)] hover:gap-3 transition-all duration-300 whitespace-nowrap"
+          >
+            {cta("aboutPartners")}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

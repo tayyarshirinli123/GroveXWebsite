@@ -2,9 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Award, Globe, Building2, Languages } from "lucide-react";
-import AnimatedSection from "@/components/shared/AnimatedSection";
-import SectionHeading from "@/components/shared/SectionHeading";
-import { StaggerContainer, StaggerItem } from "@/components/shared/StaggerGrid";
+import { motion, useReducedMotion } from "framer-motion";
 
 const reasons = [
   { key: "experience", icon: Award },
@@ -13,40 +11,68 @@ const reasons = [
   { key: "noBarrier", icon: Languages },
 ] as const;
 
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
+};
+
 export default function WhyGroveX() {
   const t = useTranslations("home.whyGrovex");
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section className="py-20 sm:py-28 bg-[var(--green-surface)]">
+    <section className="py-20 sm:py-28 bg-white border-t border-[var(--border-light)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AnimatedSection variant="rise" duration={1.0} easing="dramatic">
-          <SectionHeading title={t("title")} />
-        </AnimatedSection>
+        <div className="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-start">
+          {/* Left: heading */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-12 lg:mb-0"
+          >
+            <div className="inline-block h-[3px] w-10 bg-[var(--brand-primary)] mb-4 rounded-full" />
+            <h2 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight">
+              {t("title")}
+            </h2>
+            </motion.div>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8" stagger={0.14} delayChildren={0.2}>
-          {reasons.map((reason) => {
-            const Icon = reason.icon;
-            return (
-              <StaggerItem key={reason.key}>
-                <div className="group flex gap-5 p-6 bg-white rounded-2xl transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_16px_48px_-12px_rgba(45,106,79,0.12),0_4px_12px_-4px_rgba(0,0,0,0.04)]"
-                  style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02)" }}
-                >
-                  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--green-surface)] to-[var(--green-surface-hover)] text-[var(--green-accent)] flex-shrink-0 group-hover:shadow-[0_4px_12px_rgba(45,106,79,0.15)] transition-all duration-500">
-                    <Icon className="h-6 w-6" />
+          {/* Right: reasons */}
+          <motion.div
+            variants={prefersReduced ? undefined : container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-40px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-8"
+          >
+            {reasons.map((reason) => {
+              const Icon = reason.icon;
+              return (
+                <motion.div key={reason.key} variants={prefersReduced ? undefined : item}>
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg bg-[var(--brand-primary-bg)] text-[var(--brand-primary)]">
+                      <Icon className="h-4.5 w-4.5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
+                        {t(`${reason.key}.title`)}
+                      </h3>
+                      <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                        {t(`${reason.key}.text`)}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1">
-                      {t(`${reason.key}.title`)}
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {t(`${reason.key}.text`)}
-                    </p>
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

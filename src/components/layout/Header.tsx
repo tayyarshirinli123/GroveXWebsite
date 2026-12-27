@@ -103,12 +103,6 @@ export default function Header() {
           {/* Desktop Right */}
           <div className="hidden lg:flex items-center gap-4">
             <LanguageSwitcher />
-            <Link
-              href="/contact"
-              className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] rounded-lg transition-colors"
-            >
-              {t("cta.getConsultation")}
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}

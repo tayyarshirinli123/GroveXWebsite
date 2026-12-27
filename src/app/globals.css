@@ -85,8 +85,7 @@
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-lato);
 }
 
 /* Base */
@@ -101,10 +100,12 @@ html {
 }
 
 body {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-lato), "Lato", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
   color: var(--text-primary);
   background: var(--bg-white);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* Focus styles */

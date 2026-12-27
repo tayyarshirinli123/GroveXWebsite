@@ -1,22 +1,24 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import AnimatedSection from "@/components/shared/AnimatedSection";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Positioning() {
   const t = useTranslations("home.positioning");
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section className="py-16 sm:py-20 bg-[var(--bg-light)]">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <AnimatedSection variant="rise" duration={1.0} delay={0.1} easing="dramatic">
-          <div className="relative">
-            <div className="absolute left-1/2 -translate-x-1/2 -top-4 h-8 w-px bg-gradient-to-b from-[var(--brand-primary)]/30 to-transparent" />
-            <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed font-medium pt-6">
-              {t("text")}
-            </p>
-          </div>
-        </AnimatedSection>
+    <section className="py-16 sm:py-20 bg-[var(--bg-light)] border-t border-[var(--border-light)] border-b">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+        <motion.p
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed"
+        >
+          {t("text")}
+        </motion.p>
       </div>
     </section>
   );

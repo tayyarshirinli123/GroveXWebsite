@@ -2,32 +2,37 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import AnimatedSection from "@/components/shared/AnimatedSection";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 export default function FinalCTA() {
   const t = useTranslations("home.finalCta");
   const cta = useTranslations("common.cta");
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section className="py-20 sm:py-28 bg-[var(--brand-primary)] relative overflow-hidden">
-      {/* Subtle radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.04)_0%,transparent_70%)]" />
-
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-        <AnimatedSection variant="rise" duration={1.1} easing="dramatic">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 font-[family-name:var(--font-playfair)]">
+    <section className="py-20 sm:py-28 bg-[var(--brand-primary)]">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5 font-[family-name:var(--font-playfair)]">
             {t("title")}
           </h2>
-          <p className="text-lg text-white/75 leading-relaxed mb-10">
+          <p className="text-base text-white/70 leading-relaxed mb-9">
             {t("text")}
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center px-8 py-4 text-base font-semibold text-[var(--brand-primary)] bg-white hover:bg-gray-50 rounded-xl transition-all duration-400 shadow-[0_4px_20px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_2px_12px_rgba(0,0,0,0.12)]"
+            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold text-[var(--brand-primary)] bg-white hover:bg-gray-50 rounded-lg transition-colors duration-200"
           >
             {cta("getConsultation")}
+            <ArrowRight className="h-4 w-4" />
           </Link>
-        </AnimatedSection>
+        </motion.div>
       </div>
     </section>
   );

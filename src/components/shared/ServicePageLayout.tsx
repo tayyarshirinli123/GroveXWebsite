@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/shared/AnimatedSection";
 import ServiceCrossNav, { type ServiceKey } from "@/components/shared/ServiceCrossNav";
 
@@ -34,7 +34,7 @@ export default function ServicePageLayout({
   return (
     <>
       {/* Hero */}
-      <section className="bg-[var(--green-surface)] py-16 sm:py-24">
+      <section className="bg-[var(--bg-light)] border-b border-[var(--border-light)] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="max-w-3xl">
@@ -84,37 +84,28 @@ export default function ServicePageLayout({
             {/* Sidebar — inquiry / lead-gen card */}
             <div className="lg:col-span-1">
               <AnimatedSection delay={0.15}>
-                <div className="sticky top-28 relative overflow-hidden rounded-2xl border border-[var(--border-light)] bg-gradient-to-br from-white via-white to-[var(--green-surface)] shadow-[var(--shadow-card)]">
-                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[var(--brand-primary)] via-[var(--green-accent)] to-[var(--brand-primary)]" />
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--brand-primary)]/5 blur-2xl" />
-                  <div className="relative p-7">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)]/8 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--brand-primary)]">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {inquiryTitle}
-                    </div>
-                    <p className="mt-4 text-[var(--text-secondary)] leading-relaxed">
-                      {inquiryText}
-                    </p>
+                <div className="sticky top-28 border border-[var(--border-light)] rounded-xl bg-white p-7">
+                  <div className="h-[3px] w-10 bg-[var(--brand-primary)] mb-5 rounded-full" />
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] mb-3">
+                    {inquiryTitle}
+                  </h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+                    {inquiryText}
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand-primary)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-primary-hover)] transition-colors duration-200"
+                  >
+                    {cta("getQuote")}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <div className="mt-5 border-t border-[var(--border-light)] pt-4 text-center">
                     <Link
-                      href="/contact"
-                      className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(123,12,48,0.4)] transition-all duration-300 hover:bg-[var(--brand-primary-hover)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(123,12,48,0.5)]"
+                      href="/packages"
+                      className="text-sm font-medium text-[var(--brand-primary)] hover:underline"
                     >
-                      {cta("getQuote")}
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                      {cta("viewPackages")} →
                     </Link>
-                    <div className="mt-5 flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)]">
-                      <span className="h-1 w-1 rounded-full bg-[var(--green-accent)]" />
-                      <span>{cta("scheduleVisit")}</span>
-                      <span className="h-1 w-1 rounded-full bg-[var(--green-accent)]" />
-                    </div>
-                    <div className="mt-5 border-t border-[var(--border-light)] pt-4 text-center">
-                      <Link
-                        href="/packages"
-                        className="text-sm font-medium text-[var(--brand-primary)] hover:underline"
-                      >
-                        {cta("viewPackages")} →
-                      </Link>
-                    </div>
                   </div>
                 </div>
               </AnimatedSection>

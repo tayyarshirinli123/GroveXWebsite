@@ -33,17 +33,16 @@ export default function Stats() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-12"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-x divide-white/10"
         >
           {stats.map((stat, i) => (
-            <motion.div key={i} variants={prefersReduced ? undefined : item} className="text-center">
-              <div className="text-3xl sm:text-[2rem] font-bold text-white tracking-tight">
+            <motion.div key={i} variants={prefersReduced ? undefined : item} className="text-center px-6 py-10">
+              <div className="text-3xl sm:text-4xl font-light text-white">
                 {stat.value}
               </div>
-              <div className="mt-2 text-sm text-gray-400 leading-snug">
+              <div className="mt-2 text-xs text-white/40 uppercase tracking-widest">
                 {stat.label}
               </div>
-              <div className="mx-auto mt-4 h-px w-8 bg-[var(--brand-primary)]/40" />
             </motion.div>
           ))}
         </motion.div>

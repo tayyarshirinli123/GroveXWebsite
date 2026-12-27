@@ -19,7 +19,7 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5 font-[family-name:var(--font-playfair)]">
+          <h2 className="text-3xl sm:text-4xl font-light text-white mb-5">
             {t("title")}
           </h2>
           <p className="text-base text-white/70 leading-relaxed mb-9">

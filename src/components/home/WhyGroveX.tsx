@@ -1,77 +1,80 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Award, Globe, Building2, Languages } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const reasons = [
-  { key: "experience", icon: Award },
-  { key: "network", icon: Globe },
-  { key: "ownGreenhouse", icon: Building2 },
-  { key: "noBarrier", icon: Languages },
+  { key: "experience" },
+  { key: "network" },
+  { key: "ownGreenhouse" },
+  { key: "noBarrier" },
 ] as const;
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-};
 
 export default function WhyGroveX() {
   const t = useTranslations("home.whyGrovex");
+  const cta = useTranslations("common.cta");
+  const positioning = useTranslations("home.positioning");
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-t border-[var(--border-light)]">
+    <section className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-start">
-          {/* Left: heading */}
+        <div className="lg:grid lg:grid-cols-5 lg:gap-16">
+
+          {/* Left column — editorial heading + intro */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            className="lg:col-span-3 mb-14 lg:mb-0"
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-12 lg:mb-0"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-block h-[3px] w-10 bg-[var(--brand-primary)] mb-4 rounded-full" />
-            <h2 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight">
+            {/* Large light heading — StarGrow editorial style */}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[var(--text-primary)] leading-tight mb-8">
               {t("title")}
             </h2>
-            </motion.div>
 
-          {/* Right: reasons */}
-          <motion.div
-            variants={prefersReduced ? undefined : container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-8"
-          >
-            {reasons.map((reason) => {
-              const Icon = reason.icon;
-              return (
-                <motion.div key={reason.key} variants={prefersReduced ? undefined : item}>
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg bg-[var(--brand-primary-bg)] text-[var(--brand-primary)]">
-                      <Icon className="h-4.5 w-4.5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                        {t(`${reason.key}.title`)}
-                      </h3>
-                      <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                        {t(`${reason.key}.text`)}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+            {/* Bold intro paragraph — StarGrow's heavy lead paragraph */}
+            <p className="text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-relaxed mb-6">
+              {positioning("text")}
+            </p>
+
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-[var(--brand-primary)] hover:gap-3 transition-all duration-300"
+            >
+              {cta("learnMore")}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </motion.div>
+
+          {/* Right column — additional points */}
+          <motion.div
+            className="lg:col-span-2"
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Star-like decorative element mirroring StarGrow's visual */}
+            <div className="mb-8 h-px w-full bg-[#e0e0e0]" />
+
+            <div className="space-y-6">
+              {reasons.map((r) => (
+                <div key={r.key} className="border-b border-[#f0f0f0] pb-6 last:border-b-0">
+                  <h4 className="text-sm font-bold text-[var(--brand-primary)] uppercase tracking-wider mb-1.5">
+                    {t(`${r.key}.title`)}
+                  </h4>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {t(`${r.key}.text`)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
         </div>
       </div>
     </section>

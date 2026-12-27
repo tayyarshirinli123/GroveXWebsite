@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import Hero from "@/components/home/Hero";
-import Positioning from "@/components/home/Positioning";
 import Stats from "@/components/home/Stats";
 import Services from "@/components/home/Services";
 import WhyGroveX from "@/components/home/WhyGroveX";
@@ -18,10 +17,9 @@ export default async function HomePage({
   return (
     <>
       <Hero />
-      <Positioning />
-      <Stats />
       <Services />
       <WhyGroveX />
+      <Stats />
       <PartnersTeaser />
       <FinalCTA />
     </>
